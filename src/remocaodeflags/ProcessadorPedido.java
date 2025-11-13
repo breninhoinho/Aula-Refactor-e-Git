@@ -14,15 +14,20 @@ public class ProcessadorPedido {
     
     public void processar(Pedido pedido, boolean aplicarDesconto) {
         double valor = pedido.getValor();
-        
+
+        valor = getValor(aplicarDesconto, valor);
+
+        pedido.setValor(valor);
+    }
+
+    private static double getValor(boolean aplicarDesconto, double valor) {
         if (aplicarDesconto) {
             valor = valor * 0.9;
             System.out.println("Desconto aplicado: " + valor);
         } else {
             System.out.println("Valor sem desconto: " + valor);
         }
-        
-        pedido.setValor(valor);
+        return valor;
     }
 }
 

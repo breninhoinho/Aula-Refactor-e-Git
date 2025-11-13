@@ -11,12 +11,13 @@ package renomeacao;
  */
 public class Processador {
     
-    public void proc(String txt, int n) {
-        String r = "";
+    public void adiciona_texto_n_vezes(String txt, int n) {
+        String resultado_final = "";
         for (int i = 0; i < n; i++) {
-            r = r + txt;
+            resultado_final = resultado_final + txt;
         }
-        System.out.println(r);
+
+        System.out.println(resultado_final);
     }
     
     public int calc(int a, int b) {

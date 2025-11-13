@@ -13,7 +13,29 @@ public class Calculadora {
     
     public double calcularTotal(double preco, int quantidade, boolean temDesconto, boolean temImposto) {
         double subtotal = preco * quantidade;
-        
+
+        subtotal = getADouble(quantidade, temDesconto, subtotal);
+
+        // Cálculo de imposto
+        subtotal = getADouble(temImposto, subtotal);
+
+        return subtotal;
+    }
+
+    private static double getADouble(boolean temImposto, double subtotal) {
+        if (temImposto) {
+            if (subtotal > 1000) {
+                subtotal = subtotal + (subtotal * 0.20);
+            } else if (subtotal > 500) {
+                subtotal = subtotal + (subtotal * 0.15);
+            } else {
+                subtotal = subtotal + (subtotal * 0.10);
+            }
+        }
+        return subtotal;
+    }
+
+    private static double getADouble(int quantidade, boolean temDesconto, double subtotal) {
         // Cálculo de desconto
         if (temDesconto) {
             if (quantidade > 10) {
@@ -24,18 +46,6 @@ public class Calculadora {
                 subtotal = subtotal - (subtotal * 0.05);
             }
         }
-        
-        // Cálculo de imposto
-        if (temImposto) {
-            if (subtotal > 1000) {
-                subtotal = subtotal + (subtotal * 0.20);
-            } else if (subtotal > 500) {
-                subtotal = subtotal + (subtotal * 0.15);
-            } else {
-                subtotal = subtotal + (subtotal * 0.10);
-            }
-        }
-        
         return subtotal;
     }
 }
