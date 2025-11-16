@@ -1,4 +1,12 @@
 public class GildedRose {
+
+    // removendo a quantidade de strings replicadas
+    private static final String AGED_BRIE = "Aged Brie";
+    private static final String BACKSTAGE = "Backstage passes to a TAFKAL80ETC concert";
+    private static final String CONJURED = "Conjured Mana Cake";
+    private static final String ETERNAL = "Eternal Artifact";
+    private static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
+
     Item[] items;
 
     public GildedRose(Item[] items) {
@@ -16,7 +24,7 @@ public class GildedRose {
         }
     }
 
-    // Extração dos métodos da função principal para acabar com o code smell 2 (Método Longo)
+    // Extração dos métodos da função principal para acabar com o code smell (Método Longo)
     private void updateQualityBeforeSellIn(Item item) {
         if (!isSpecialItem(item)) {
             degradeNormalItem(item);
@@ -26,10 +34,10 @@ public class GildedRose {
     }
 
     private boolean isSpecialItem(Item item) {
-        return item.name.equals("Aged Brie")
-                || item.name.equals("Backstage passes to a TAFKAL80ETC concert")
-                || item.name.equals("Conjured Mana Cake")
-                || item.name.equals("Eternal Artifact");
+        return item.name.equals(AGED_BRIE)
+                || item.name.equals(BACKSTAGE)
+                || item.name.equals(CONJURED)
+                || item.name.equals(ETERNAL);
     }
 
     private void degradeNormalItem(Item item) {
@@ -67,7 +75,7 @@ public class GildedRose {
     private void updateQualityAfterSellIn(Item item) {
         if (item.sellIn >= 0) return;
 
-        if (!item.name.equals("Aged Brie")) {
+        if (!item.name.equals(AGED_BRIE)) {
             if (!isBackstage(item)) {
                 degradeAfterExpired(item);
             } else {
@@ -97,19 +105,19 @@ public class GildedRose {
     }
 
     private boolean isSulfuras(Item item) {
-        return item.name.equals("Sulfuras, Hand of Ragnaros");
+        return item.name.equals(SULFURAS);
     }
 
     private boolean isBackstage(Item item) {
-        return item.name.equals("Backstage passes to a TAFKAL80ETC concert");
+        return item.name.equals(BACKSTAGE);
     }
 
     private boolean isConjured(Item item) {
-        return item.name.equals("Conjured Mana Cake");
+        return item.name.equals(CONJURED);
     }
 
     private boolean isEternal(Item item) {
-        return item.name.equals("Eternal Artifact");
+        return item.name.equals(ETERNAL);
     }
 
     private boolean isPerishable(Item item) {
