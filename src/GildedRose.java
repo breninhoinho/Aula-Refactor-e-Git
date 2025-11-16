@@ -34,93 +34,93 @@ public class GildedRose {
     }
 
     private boolean isSpecialItem(Item item) {
-        return item.name.equals(AGED_BRIE)
-                || item.name.equals(BACKSTAGE)
-                || item.name.equals(CONJURED)
-                || item.name.equals(ETERNAL);
+        return item.getName().equals(AGED_BRIE)
+                || item.getName().equals(BACKSTAGE)
+                || item.getName().equals(CONJURED)
+                || item.getName().equals(ETERNAL);
     }
 
     private void degradeNormalItem(Item item) {
-        if (item.quality > 0 && !isSulfuras(item)) {
-            item.quality -= 1;
+        if (item.getQuality() > 0 && !isSulfuras(item)) {
+            item.setQuality(item.getQuality()-1);
 
             if (isPerishable(item)) {
-                item.quality -= 1;
+                item.setQuality(item.getQuality()-1);
             }
         }
     }
 
     private void improveSpecialItem(Item item) {
-        if (item.quality < 50) {
-            item.quality += 1;
+        if (item.getQuality() < 50) {
+            item.setQuality(item.getQuality()+1);
 
             if (isBackstage(item)) {
-                if (item.sellIn < 11 && item.quality < 50) item.quality++;
-                if (item.sellIn < 6 && item.quality < 50) item.quality++;
+                if (item.getSellIn() < 11 && item.getQuality() < 50) item.setQuality(item.getQuality()+1);
+                if (item.getSellIn() < 6 && item.getQuality() < 50) item.setQuality(item.getQuality()+1);;
             } else if (isConjured(item)) {
-                item.quality += 1; // lógica original mantida
+                item.setQuality(item.getQuality()+1);
             } else if (isEternal(item)) {
-                if (item.sellIn % 2 == 0)
-                    item.quality += 1;
+                if (item.getSellIn() % 2 == 0)
+                    item.setQuality(item.getQuality()+1);
             }
         }
     }
 
     private void updateSellIn(Item item) {
         if (!isSulfuras(item) && !isEternal(item)) {
-            item.sellIn--;
+            item.setSellIn(item.getSellIn()-1);
         }
     }
 
     private void updateQualityAfterSellIn(Item item) {
-        if (item.sellIn >= 0) return;
+        if (item.getSellIn() >= 0) return;
 
-        if (!item.name.equals(AGED_BRIE)) {
+        if (!item.getName().equals(AGED_BRIE)) {
             if (!isBackstage(item)) {
                 degradeAfterExpired(item);
             } else {
-                item.quality = 0;
+                item.setQuality(0);
             }
         } else {
-            if (item.quality < 50) item.quality++;
+            if (item.getQuality() < 50) item.setQuality(item.getQuality()+1);
         }
 
-        if (isEternal(item) && item.quality < 50) {
-            item.quality++;
+        if (isEternal(item) && item.getQuality() < 50) {
+            item.setQuality(item.getQuality()+1);
         }
     }
 
     private void degradeAfterExpired(Item item) {
-        if (item.quality <= 0 || isSulfuras(item)) return;
+        if (item.getQuality() <= 0 || isSulfuras(item)) return;
 
-        item.quality--;
+        item.setQuality(item.getQuality()-1);
 
-        if (isConjured(item)) item.quality--;
-        if (isPerishable(item)) item.quality -= 2;
+        if (isConjured(item)) item.setQuality(item.getQuality()-1);
+        if (isPerishable(item))  item.setQuality(item.getQuality()-2);
     }
 
     private void ensureQualityBounds(Item item) {
-        if (!isSulfuras(item) && item.quality > 50) item.quality = 50;
-        if (item.quality < 0) item.quality = 0;
+        if (!isSulfuras(item) && item.getQuality() > 50) item.setQuality(50);
+        if (item.getQuality() < 0) item.setQuality(0);
     }
 
     private boolean isSulfuras(Item item) {
-        return item.name.equals(SULFURAS);
+        return item.getName().equals(SULFURAS);
     }
 
     private boolean isBackstage(Item item) {
-        return item.name.equals(BACKSTAGE);
+        return item.getName().equals(BACKSTAGE);
     }
 
     private boolean isConjured(Item item) {
-        return item.name.equals(CONJURED);
+        return item.getName().equals(CONJURED);
     }
 
     private boolean isEternal(Item item) {
-        return item.name.equals(ETERNAL);
+        return item.getName().equals(ETERNAL);
     }
 
     private boolean isPerishable(Item item) {
-        return item.name.contains("Perishable");
+        return item.getName().contains("Perishable");
     }
 }
